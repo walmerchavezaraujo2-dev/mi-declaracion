@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres salir conmigo?</title>
+
+<!-- fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* contenedor */
+.container {
+  text-align: center;
+}
+
+/* imagen */
+img {
+  width: 200px;
+  margin-bottom: 30px;
+}
+
+/* texto */
+h1 {
+  color: #ff4d6d;
+  font-size: 45px;
+  margin-bottom: 30px;
+  text-shadow:
+    0 0 10px #ff4d6d,
+    0 0 20px #ff4d6d,
+    0 0 40px #ff4d6d;
+}
+
+/* botones */
+.botones {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* SI */
+#si {
+  background: #00ffcc;
+  color: black;
+  box-shadow:
+    0 0 10px #00ffcc,
+    0 0 20px #00ffcc,
+    0 0 40px #00ffcc;
+}
+
+/* NO */
+#no {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* palpitar */
+@keyframes palpitar {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.palpitando {
+  animation: palpitar 0.6s infinite;
+}
+
+/* elementos que caen */
+.flotante {
+  position: absolute;
+  top: -10vh;
+  color: #ff4d6d;
+  animation: caer 4s linear forwards;
+  text-shadow:
+    0 0 10px #ff4d6d,
+    0 0 20px #ff4d6d,
+    0 0 40px #ff4d6d;
+}
+
+@keyframes caer {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png">
+
+  <h1 id="pregunta">¿Quieres salir conmigo? 💖</h1>
+
+  <div class="botones">
+    <button id="si">Sí</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+let noBtn = document.getElementById("no");
+let siBtn = document.getElementById("si");
+let pregunta = document.getElementById("pregunta");
+
+let contadorNo = 0;
+let tamañoSi = 22;
+
+// NO
+noBtn.addEventListener("click", () => {
+  contadorNo++;
+
+  pregunta.innerText = "¿En serio no quieres salir conmigo? 👉🥺👈";
+
+  tamañoSi += 15;
+  siBtn.style.fontSize = tamañoSi + "px";
+  siBtn.style.padding = (15 + contadorNo * 8) + "px";
+
+  siBtn.classList.add("palpitando");
+});
+
+// SI
+siBtn.addEventListener("click", () => {
+
+  pregunta.innerText = "💘 Sabía que querías salir conmigo 😍";
+
+  document.querySelector(".botones").style.display = "none";
+
+  efectos();
+});
+
+// efectos
+function efectos() {
+  const frases = [
+    "Te amo 💖",
+    "Eres hermosa 😍",
+    "Eres increíble ✨",
+    "Me encantas 💘",
+    "Eres perfecta 🥰",
+    "Brillas mucho 💫"
+  ];
+
+  setInterval(() => {
+    let el = document.createElement("div");
+    el.className = "flotante";
+
+    let contenido = Math.random() > 0.5
+      ? ["💖","💘","😍","💕","🥰"][Math.floor(Math.random()*5)]
+      : frases[Math.floor(Math.random()*frases.length)];
+
+    el.innerText = contenido;
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (25 + Math.random() * 35) + "px";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 4000);
+
+  }, 150);
+}
+</script>
+
+</body>
+</html>
